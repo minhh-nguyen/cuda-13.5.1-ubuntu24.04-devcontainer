@@ -3,7 +3,7 @@ BasedOnStyle: LLVM
 AccessModifierOffset: "-4"
 AllowShortIfStatementsOnASingleLine: Never
 BreakBeforeBraces: Attach
-ColumnLimit: "0"
+ColumnLimit: "120"
 FixNamespaceComments: "true"
 IncludeBlocks: Regroup
 IndentCaseLabels: "true"
