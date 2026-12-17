@@ -1,0 +1,10 @@
+// For format details, see https://aka.ms/devcontainer.json. For config options, see the
+// README at: https://github.com/devcontainers/templates/tree/main/src/alpine
+{
+    "name": "PMPP ex3",
+    "build": { "dockerfile": "Dockerfile", "context": "." },
+    "workspaceFolder": "/workspace",
+    "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
+    "remoteUser": "root",
+    "postCreateCommand": "cmake -S /workspace -B /workspace/build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON"
+}

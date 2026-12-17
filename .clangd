@@ -1,0 +1,25 @@
+If:
+  PathMatch: .*\.cu$
+CompileFlags:
+  Add:
+    - --cuda-path=/usr/local/cuda
+    - --cuda-host-only
+    - --no-cuda-version-check
+  Remove:
+    - "-forward-unknown-to-host-compiler"
+    - "--generate-code=*"
+---
+If:
+  PathMatch: .*\.(hpp|cuh)$
+CompileFlags:
+  Add:
+    - -x
+    - cuda
+    - --cuda-path=/usr/local/cuda
+    - --cuda-host-only
+    - --no-cuda-version-check
+    - -I/usr/local/cuda/include
+---
+CompileFlags:
+  Add:
+    - -I/usr/local/cuda/include
