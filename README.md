@@ -14,7 +14,7 @@ This repository stores the devcontainer configuration for setting up a CUDA deve
 | --------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
 | `.devcontainer/Dockerfile`        | `nvidia/cuda:13.5.1-cudnn-devel-ubuntu24.04` image (linux/amd64) with `cmake`, `ninja`, `g++`, `gdb`, `clang-tidy`, and `clangd-19` (clangd 14 on Ubuntu 22.04 cannot read newer CUDA headers). |
 | `.devcontainer/devcontainer.json` | Devcontainer config: mounts the workspace at `/workspace`, runs `git-config.sh` and `cmake` with `CMAKE_EXPORT_COMPILE_COMMANDS=ON` so clangd has a `compile_commands.json`. |
-| `.devcontainer/git-config.sh`      | Sets `user.name` / `user.email` inside the container (fill in your own values before building). |
+| `.devcontainer/git-config.sh`      | Sets `user.name` / `user.email` inside the container. Gitignored — create it locally (see Notes).                                                                                                 |
 | `.clangd`                         | Enables CUDA host-only mode for `.cu`, `.hpp`, `.cuh` and points to `/usr/local/cuda`.                                                                                                          |
 | `.clang-format`                   | Code formatting rules (LLVM-based, 4-space indentation).                                                                                                                                        |
 
@@ -33,7 +33,19 @@ This repository stores the devcontainer configuration for setting up a CUDA deve
 
 - The container is only for **IntelliSense / language server** support; it does not include a GPU runtime.
 - When you need to compile, test, or benchmark, do it on the cluster with real CUDA.
-- Before building, fill in your name and email in `.devcontainer/git-config.sh`; the container uses it for Git commits made inside `/workspace`.
+- `.devcontainer/git-config.sh` is listed in `.gitignore` so your personal identity stays out of the repo. After cloning, create it before opening the container:
+
+  ```bash
+  cat > .devcontainer/git-config.sh <<'EOF'
+  #!/usr/bin/env bash
+  set -euo pipefail
+
+  git config --global user.name "<YOUR_NAME>"
+  git config --global user.email "<YOUR_EMAIL>"
+  EOF
+  ```
+
+  If the file does not exist, container creation still succeeds and the Git identity is simply not set.
 - If your project does not use CMake, you can remove the `cmake` part of `postCreateCommand` in `devcontainer.json` and provide `compile_commands.json` (or `compile_flags.txt`) for clangd yourself.
 
 ## License
