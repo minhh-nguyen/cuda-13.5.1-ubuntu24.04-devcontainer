@@ -4,5 +4,5 @@
   "workspaceFolder": "/workspace",
   "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
   "remoteUser": "root",
-  "postCreateCommand": "cmake -S /workspace -B /workspace/build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
+  "postCreateCommand": "bash /workspace/.devcontainer/git-config.sh && cmake -S /workspace -B /workspace/build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON",
 }
