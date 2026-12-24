@@ -4,5 +4,5 @@
   "workspaceFolder": "/workspace",
   "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
   "remoteUser": "root",
-  "postCreateCommand": "bash /workspace/.devcontainer/git-config.sh && cmake -S /workspace/src -B /workspace/src/build -DCMAKE_EXPORT_COMPILE_COMMANDS=ON -DCMAKE_PROJECT_INCLUDE=/workspace/.devcontainer/clangd.cmake -Dlibcudacxx_DIR=/usr/local/cuda/targets/sbsa-linux/lib/cmake/libcudacxx",
+  "postCreateCommand": "bash /workspace/.devcontainer/configure.sh"
 }

@@ -6,6 +6,9 @@ RUN apt-get update && apt-get install -y --no-install-recommends \
     && ln -sf /usr/bin/clangd-19 /usr/local/bin/clangd \
     && rm -rf /var/lib/apt/lists/*
 
+# Empty headers that clang expects but this CUDA install does not ship (clangd only).
+COPY clangd-stubs /opt/clangd-stubs
+
 ENV PATH=/usr/local/cuda/bin:$PATH
 
 WORKDIR /workspace

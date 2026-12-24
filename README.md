@@ -12,8 +12,9 @@ This repository stores the devcontainer configuration for setting up a CUDA deve
 
 | File                                  | Description                                                                                                                                                                                     |
 | ------------------------------------- | ----------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
-| `.devcontainer/Dockerfile`            | `nvidia/cuda:13.5.1-cudnn-devel-ubuntu24.04` image (linux/amd64) with `cmake`, `ninja`, `g++`, `gdb`, `clang-tidy`, and `clangd-19` (clangd 14 on Ubuntu 22.04 cannot read newer CUDA headers). |
-| `.devcontainer/devcontainer.json`     | Devcontainer config: mounts the workspace at `/workspace`, runs `git-config.sh` and `cmake` with `CMAKE_EXPORT_COMPILE_COMMANDS=ON` so clangd has a `compile_commands.json`.                    |
+| `.devcontainer/Dockerfile`            | `nvidia/cuda:13.5.1-base-ubuntu24.04` with `nvcc`, the CUDA runtime headers, `g++`, `cmake`, `ninja`, `git`, `ssh` and `clangd-19`; copies the clangd stub headers to `/opt/clangd-stubs`. |
+| `.devcontainer/devcontainer.json`     | Mounts the project at `/workspace` and runs `configure.sh` after creation. |
+| `.devcontainer/configure.sh`          | Sets the Git identity, then runs `cmake` on `src/` or the root (skipped without `CMakeLists.txt`) to create `compile_commands.json`. |
 | `.devcontainer/git-config.sh.example` | Template for setting `user.name` / `user.email` inside the container.                                                                                                                           |
 | `.devcontainer/git-config.sh`         | Local copy of the template for your personal identity. Gitignored — never committed.                                                                                                            |
 | `.clangd`                             | Enables CUDA host-only mode for `.cu`, `.hpp`, `.cuh` and points to `/usr/local/cuda`.                                                                                                          |
@@ -21,13 +22,13 @@ This repository stores the devcontainer configuration for setting up a CUDA deve
 
 ## Requirements
 
-- [Docker](https://docs.docker.com/get-docker/) (with linux/amd64 image support, including on Apple Silicon).
+- [Docker](https://docs.docker.com/get-docker/) (x86_64 and ARM, including Apple Silicon).
 - [Visual Studio Code](https://code.visualstudio.com/) + the [Dev Containers](https://marketplace.visualstudio.com/items?itemName=ms-vscode-remote.remote-containers) extension.
 
 ## Usage
 
 1. Open the .devcontainer in your IDE (using Command Palette in VSCode or Zed IDE)
-2. The first run builds the image, then automatically sets the Git identity (`git-config.sh`) and runs `cmake` to generate `build/compile_commands.json`.
+2. The first run builds the image, then `configure.sh` sets the Git identity and runs `cmake`, which writes `compile_commands.json` to `src/build/` (or `build/`).
 3. Open your CUDA project in `/workspace` (or mount it there) and code as usual. The IDE will no longer report missing CUDA APIs or header warnings.
 
 ## Notes
@@ -43,7 +44,7 @@ This repository stores the devcontainer configuration for setting up a CUDA deve
 
   Container creation copies the example automatically if `.devcontainer/git-config.sh` does not exist yet.
 
-- If your project does not use CMake, you can remove the `cmake` part of `postCreateCommand` in `devcontainer.json` and provide `compile_commands.json` (or `compile_flags.txt`) for clangd yourself.
+- If your project does not use CMake, `configure.sh` skips `cmake`; provide `compile_commands.json` (or `compile_flags.txt`) for clangd yourself.
 
 ## License
 

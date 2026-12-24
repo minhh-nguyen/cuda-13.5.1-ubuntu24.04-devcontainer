@@ -9,6 +9,10 @@ CompileFlags:
   Remove:
     - "-forward-unknown-to-host-compiler"
     - "--generate-code=*"
+    - "--default-stream=*"
+    - "--extended-lambda"
+    - "--expt-relaxed-constexpr"
+    - "-Xptxas=*"
 Diagnostics:
   Suppress:
     - typename_nested_not_found
@@ -31,6 +35,8 @@ CompileFlags:
 CompileFlags:
   Add:
     - -I/usr/local/cuda/include
+    - -isystem
+    - /opt/clangd-stubs
 ---
 If:
   PathMatch: [.*\.cpp$, .*cpu_.*\.hpp$]
