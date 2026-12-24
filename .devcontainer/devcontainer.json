@@ -1,5 +1,5 @@
 {
-  "name": "CUDA 13.5.1 Ubuntu24.04",
+  "name": "CUDA Dev Container",
   "build": { "dockerfile": "Dockerfile", "context": "." },
   "workspaceFolder": "/workspace",
   "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
