@@ -1,8 +1,9 @@
 {
   "name": "CUDA Dev Container",
   "build": { "dockerfile": "Dockerfile", "context": "." },
-  "workspaceFolder": "/workspace",
-  "workspaceMount": "source=${localWorkspaceFolder},target=/workspace,type=bind",
+  "workspaceFolder": "/cuda-container",
+  "runArgs": ["--name", "cuda-container"],
+  "workspaceMount": "source=${localWorkspaceFolder},target=/cuda-container,type=bind",
   "remoteUser": "root",
-  "postCreateCommand": "bash /workspace/.devcontainer/configure.sh"
+  "postCreateCommand": "bash /cuda-container/.devcontainer/configure.sh",
 }
